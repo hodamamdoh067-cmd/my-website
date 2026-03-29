@@ -1,0 +1,552 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة الشكاوى الحكومية الذكي</title>
+
+<!-- Meta Tags للمشاركة على وسائل التواصل -->
+<meta property="og:title" content="نظام إدارة الشكاوى الحكومية الذكي">
+<meta property="og:description" content="منصة حكومية ذكية لتقديم ومتابعة الشكاوى بسهولة وسرعة. قم بتسجيل شكواك وتابع حالتها مباشرة من خلال لوحة التحكم.">
+<meta property="og:image" content="img.png.png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:url" content="">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+
+<!-- Twitter Card Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نظام إدارة الشكاوى الحكومية الذكي">
+<meta name="twitter:description" content="منصة حكومية ذكية لتقديم ومتابعة الشكاوى. سجل شكواك الآن!">
+<meta name="twitter:image" content="img.png.png">
+
+<!-- عام -->
+<meta name="description" content="نظام ذكي لإدارة الشكاوى الحكومية - تقديم وتتبع الشكاوى بكفاءة">
+<meta name="keywords" content="شكاوى، حكومة، نظام إدارة، تقديم شكوى، متابعة">
+<meta name="author" content="وزارة الخدمات الحكومية">
+<meta name="theme-color" content="#0d47a1">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  text-align: center;
+  direction: rtl;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+header img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: contrast(1.3) brightness(1.2) drop-shadow(0 0 12px rgba(0,0,0,0.45));
+}
+
+nav {
+  background: #0d47a1;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 20px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffeb3b;
+}
+
+form {
+  background: white;
+  width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+input, textarea, select {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+#confirmation, #status {
+  font-weight: bold;
+  margin-top: 10px;
+}
+</style>
+
+<!-- JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "نظام إدارة الشكاوى الحكومية الذكي",
+  "description": "منصة حكومية ذكية لتقديم ومتابعة الشكاوى بسهولة وسرعة",
+  "url": "",
+  "image": "img.png.png",
+  "serviceType": "درastic Complaints Management",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Egypt"
+  },
+  "availableLanguage": {
+    "@type": "Language",
+    "name": "Arabic"
+  }
+}
+</script>
+
+</head>
+<body>
+
+<!-- زرار القائمة -->
+<button onclick="openMenu()" style="position:fixed;top:20px;right:20px;font-size:25px;background:#0d47a1;color:white;border:none;padding:10px 15px;border-radius:5px;cursor:pointer;z-index:1100;box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+☰
+</button>
+
+<!-- القائمة الجانبية -->
+<div id="sideMenu" style="position:fixed;top:0;right:-300px;width:300px;height:100%;background:#0d47a1;color:white;padding:20px;transition:0.4s;z-index:1000;">
+    <h3>القائمة الرئيسية</h3>
+    <p onclick="showLogin()" style="cursor:pointer;padding:10px;margin:10px 0;border-radius:5px;transition:0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">🔐 تسجيل الدخول</p>
+    <p onclick="showFAQ()" style="cursor:pointer;padding:10px;margin:10px 0;border-radius:5px;transition:0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">❓ الأسئلة الشائعة</p>
+    <p onclick="showPrivacy()" style="cursor:pointer;padding:10px;margin:10px 0;border-radius:5px;transition:0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📄 سياسة الخصوصية</p>
+    <br>
+    <button onclick="closeMenu()" style="background:#d32f2f;color:white;border:none;padding:8px 15px;cursor:pointer;border-radius:5px;width:100%;font-weight:600;transition:0.3s;" onmouseover="this.style.background='#c62828'" onmouseout="this.style.background='#d32f2f'">إغلاق</button>
+</div>
+
+<!-- نافذة عرض المحتوى -->
+<div id="popup" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;width:80%;max-width:400px;padding:20px;border-radius:10px;box-shadow:0 0 15px rgba(0,0,0,0.3);z-index:2000;">
+    <div id="popupContent"></div>
+    <br>
+    <button onclick="closePopup()">إغلاق</button>
+</div>
+
+<script>
+// إدارة المستخدمين
+let users = JSON.parse(localStorage.getItem("users")) || {};
+let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+
+function openMenu(){
+    document.getElementById("sideMenu").style.right="0";
+}
+function closeMenu(){
+    document.getElementById("sideMenu").style.right="-300px";
+}
+
+function updateUserDisplay(){
+    const userDisplay = document.getElementById('userDisplayName');
+    if(currentUser){
+        userDisplay.textContent = '👤 ' + currentUser.fullName;
+    } else {
+        userDisplay.textContent = '🔓 غير مسجل';
+    }
+    
+    // ملء الاسم تلقائياً في نموذج الشكوى
+    if(currentUser && document.getElementById('name')){
+        document.getElementById('name').value = currentUser.fullName;
+        document.getElementById('name').disabled = true;
+        document.getElementById('name').title = 'معلومات من حسابك المسجل';
+    }
+}
+
+function updateMenuLogin(){
+    const menuText = document.querySelector("#sideMenu p:first-of-type");
+    if(currentUser){
+        menuText.textContent = "👤 تسجيل الخروج (" + currentUser.fullName + ")";
+        menuText.onclick = logout;
+    } else {
+        menuText.textContent = "🔐 تسجيل الدخول";
+        menuText.onclick = showLogin;
+    }
+}
+
+function updateMenuLogin(){
+    const menuText = document.querySelector("#sideMenu p:first-of-type");
+    if(currentUser){
+        menuText.textContent = "👤 تسجيل الخروج (" + currentUser.fullName + ")";
+        menuText.onclick = logout;
+    } else {
+        menuText.textContent = "🔐 تسجيل الدخول";
+        menuText.onclick = showLogin;
+    }
+}
+
+function showLogin(){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("popupContent").innerHTML=`
+        <style>
+            .form-group { margin: 12px 0; }
+            .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+            .form-group input { width: 95%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+            .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+            .tab-btn { 
+                padding: 8px 15px; 
+                border: none; 
+                background: #ddd; 
+                cursor: pointer; 
+                border-radius: 5px;
+                font-weight: 600;
+                transition: 0.3s;
+            }
+            .tab-btn.active { background: #0d47a1; color: white; }
+            .tab-content { display: none; }
+            .tab-content.active { display: block; }
+            .error { color: #d32f2f; font-size: 12px; margin-top: 3px; }
+            .success { color: #27ae60; font-size: 12px; margin-top: 3px; }
+            button { width: 100%; }
+        </style>
+        <h3>🔐 إدارة الحساب</h3>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login', this)">دخول</button>
+            <button class="tab-btn" onclick="switchTab('register', this)">تسجيل جديد</button>
+        </div>
+
+        <!-- تاب الدخول -->
+        <div id="login" class="tab-content active">
+            <div class="form-group">
+                <label>البريد الإلكتروني:</label>
+                <input type="email" id="loginEmail" placeholder="أدخل بريدك الإلكتروني">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور:</label>
+                <input type="password" id="loginPassword" placeholder="أدخل كلمتك المرورية">
+            </div>
+            <div id="loginError" class="error"></div>
+            <button onclick="loginUser()" style="background:#27ae60;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer;font-weight:600;margin-top:10px;">دخول</button>
+        </div>
+
+        <!-- تاب التسجيل -->
+        <div id="register" class="tab-content">
+            <div class="form-group">
+                <label>الاسم الكامل:</label>
+                <input type="text" id="regFullName" placeholder="أدخل اسمك الكامل">
+            </div>
+            <div class="form-group">
+                <label>البريد الإلكتروني:</label>
+                <input type="email" id="regEmail" placeholder="أدخل بريدك الإلكتروني">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف:</label>
+                <input type="tel" id="regPhone" placeholder="أدخل رقم هاتفك">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور:</label>
+                <input type="password" id="regPassword" placeholder="أدخل كلمة مرورية قوية">
+            </div>
+            <div class="form-group">
+                <label>تأكيد كلمة المرور:</label>
+                <input type="password" id="regPasswordConfirm" placeholder="أدخل كلمة المرور مرة أخرى">
+            </div>
+            <div id="registerError" class="error"></div>
+            <button onclick="registerUser()" style="background:#0d47a1;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer;font-weight:600;margin-top:10px;">تسجيل</button>
+        </div>
+    `;
+}
+
+function switchTab(tabName, btn){
+    // إخفاء جميع الـ tabs
+    document.getElementById('login').classList.remove('active');
+    document.getElementById('register').classList.remove('active');
+    
+    // إزالة الـ active من جميع الأزرار
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    
+    // إظهار الـ tab المختار
+    document.getElementById(tabName).classList.add('active');
+    btn.classList.add('active');
+}
+
+function registerUser(){
+    const fullName = document.getElementById('regFullName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+    const errorDiv = document.getElementById('registerError');
+    
+    errorDiv.textContent = '';
+    
+    if(!fullName || !email || !password || !passwordConfirm){
+        errorDiv.textContent = 'الرجاء ملء جميع الحقول المطلوبة';
+        return;
+    }
+    
+    if(!email.includes('@')){
+        errorDiv.textContent = 'البريد الإلكتروني غير صحيح';
+        return;
+    }
+    
+    if(password.length < 6){
+        errorDiv.textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+        return;
+    }
+    
+    if(password !== passwordConfirm){
+        errorDiv.textContent = 'كلمات المرور غير متطابقة';
+        return;
+    }
+    
+    if(users[email]){
+        errorDiv.textContent = 'هذا البريد الإلكتروني مسجل بالفعل';
+        return;
+    }
+    
+    // حفظ المستخدم
+    users[email] = {
+        fullName: fullName,
+        email: email,
+        phone: phone,
+        password: password,
+        registeredDate: new Date().toLocaleDateString('ar-SA')
+    };
+    
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    errorDiv.style.color = '#27ae60';
+    errorDiv.textContent = '✓ تم التسجيل بنجاح! جاري تسجيل الدخول...';
+    
+    setTimeout(() => {
+        loginUserDirect(email, password);
+    }, 1500);
+}
+
+function loginUser(){
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    
+    errorDiv.textContent = '';
+    
+    if(!email || !password){
+        errorDiv.textContent = 'الرجاء إدخال البريد والمرور';
+        return;
+    }
+    
+    if(!users[email] || users[email].password !== password){
+        errorDiv.textContent = 'البريد أو كلمة المرور غير صحيحة';
+        return;
+    }
+    
+    loginUserDirect(email, password);
+}
+
+function loginUserDirect(email, password){
+    currentUser = users[email];
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    document.getElementById('loginError').style.color = '#27ae60';
+    document.getElementById('loginError').textContent = '✓ مرحباً ' + currentUser.fullName;
+    
+    setTimeout(() => {
+        closePopup();
+        updateMenuLogin();
+        updateUserDisplay();
+    }, 1000);
+}
+
+function logout(){
+    currentUser = null;
+    localStorage.setItem('currentUser', null);
+    updateMenuLogin();
+    updateUserDisplay();
+    alert('تم تسجيل الخروج بنجاح');
+}
+
+function showFAQ(){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("popupContent").innerHTML=
+    "<h3>الأسئلة الشائعة</h3><p>كيف أقدم شكوى؟</p><p>من خلال نموذج إرسال الشكوى بالموقع.</p><p>كم يستغرق الرد؟</p><p>يتم الرد خلال أيام قليلة.</p>";
+}
+
+function showPrivacy(){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("popupContent").innerHTML=
+    "<h3>سياسة الخصوصية</h3>\n" +
+    "<p>نحن نحترم خصوصية المستخدمين ونلتزم بحماية بياناتهم الشخصية.</p>\n" +
+    "<p>يتم استخدام البيانات فقط لغرض متابعة الشكاوى وتحسين الخدمات.</p>\n" +
+    "<p>لن يتم مشاركة بياناتك مع أي جهة خارجية بدون إذن.</p>\n" +
+    "<hr>\n" +
+    "<p><b>للتواصل:</b></p>\n" +
+    "<p>في حالة وجود أي شكوى أو استفسار يرجى الاتصال على الرقم:</p>\n" +
+    "<p style='color:green;font-weight:bold;'>11888</p>";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+// تحديث حالة المستخدم عند التحميل
+window.addEventListener('load', function(){
+    updateMenuLogin();
+    updateUserDisplay();
+});
+</script>
+
+<header>
+  <img src="img.png.png" alt="لوغو النظام">
+  <span style="font-size:24px; font-weight:bold; color:white; text-shadow:0 1px 4px rgba(0,0,0,0.5);">
+    نظام إدارة الشكاوى الحكومية الذكية
+  </span>
+  <div style="position:absolute;left:20px;color:white;font-size:14px;" id="userStatus">
+    <span id="userDisplayName"></span>
+  </div>
+</header>
+
+<nav>
+  <a href="#submit">إرسال شكوى</a> |
+  <a href="#track">متابعة الشكوى</a> |
+  <a href="admin.html">لوحة الإدارة</a> |
+  <a href="dashboard.html">الإحصائيات</a>
+</nav>
+
+<form id="submit">
+  <h3>إرسال شكوى</h3>
+  <input type="text" placeholder="الاسم" id="name" required>
+  <input type="text" placeholder="الرقم القومي" id="id" required>
+  <select id="type">
+    <option value="">اختر نوع الشكوى</option>
+    <option value="مياه">مياه</option>
+    <option value="كهرباء">كهرباء</option>
+    <option value="طرق">طرق</option>
+    <option value="نظافة">نظافة</option>
+    <option value="خدمات حكومية">خدمات حكومية</option>
+    <option value="صحية">صحية</option>
+    <option value="تعليم">تعليم</option>
+  </select>
+  <textarea placeholder="اكتب الشكوى هنا" id="complaint" required></textarea>
+  <button type="button" onclick="sendComplaint()">إرسال الشكوى</button>
+  <p id="confirmation" style="color:green;"></p>
+</form>
+
+<form id="track">
+  <h3>متابعة الشكوى</h3>
+  <input type="text" placeholder="ادخل رقم الشكوى" id="trackNumber">
+  <button type="button" onclick="trackComplaint()">متابعة</button>
+  <p id="status" style="color:blue;"></p>
+</form>
+
+<script>
+let complaints = JSON.parse(localStorage.getItem("complaints")) || {};
+let complaintCounter = parseInt(localStorage.getItem("complaintCounter")) || 1;
+
+function saveToStorage() {
+  localStorage.setItem("complaints", JSON.stringify(complaints));
+  localStorage.setItem("complaintCounter", complaintCounter);
+}
+
+function sendComplaint() {
+  let name = document.getElementById("name").value.trim();
+  let id = document.getElementById("id").value.trim();
+  let type = document.getElementById("type").value;
+  let complaint = document.getElementById("complaint").value.trim();
+
+  if (!name || !id || !type || !complaint) {
+    alert("من فضلك املئي جميع الحقول");
+    return;
+  }
+  if (id.length != 14 || isNaN(id)) {
+    alert("الرقم القومي يجب أن يكون 14 رقما");
+    return;
+  }
+  
+  // رسالة إضافية للمستخدمين غير المسجلين
+  if(!currentUser){
+    alert('⚠️ لديك حساب مسجل؟ تسجيل الدخول يساعدك في متابعة شكواك بسهولة!\nهذه الشكوى ستكون متاحة برقمها: SC');
+  }
+  let complaintNumber = "SC" + complaintCounter;
+  complaintCounter++;
+  complaints[complaintNumber] = { 
+    name, 
+    id, 
+    type, 
+    complaint, 
+    status: "قيد المراجعة",
+    date: new Date().toLocaleDateString('ar-SA'),
+    time: new Date().toLocaleTimeString('ar-SA'),
+    email: currentUser ? currentUser.email : 'بدون حساب'
+  };
+  saveToStorage();
+
+  document.getElementById("confirmation").innerText = "✓ تم إرسال الشكوى بنجاح! \nرقم الشكوى: " + complaintNumber + "\n⏱️ جاري المراجعة...";
+  document.getElementById("confirmation").style.color = '#27ae60';
+  document.getElementById("confirmation").style.marginTop = '15px';
+  document.getElementById("confirmation").style.padding = '10px';
+  document.getElementById("confirmation").style.background = '#e8f5e9';
+  document.getElementById("confirmation").style.borderRadius = '5px';
+  document.getElementById("confirmation").style.fontSize = '14px';
+  document.getElementById("name").value = "";
+  document.getElementById("id").value = "";
+  document.getElementById("type").value = "";
+  document.getElementById("complaint").value = "";
+  
+  // إعادة ملء الاسم إذا كان المستخدم مسجل دخول
+  setTimeout(() => {
+    if(currentUser) {
+      document.getElementById('name').value = currentUser.fullName;
+      document.getElementById('name').disabled = true;
+    }
+  }, 2000);
+}
+
+function trackComplaint() {
+  let number = document.getElementById("trackNumber").value.trim();
+  if (complaints[number]) {
+    document.getElementById("status").innerText =
+      "حالة الشكوى: " + complaints[number].status +
+      " | نوع الشكوى: " + complaints[number].type +
+      " | اسم المرسل: " + complaints[number].name;
+  } else {
+    document.getElementById("status").innerText = "رقم الشكوى غير موجود";
+  }
+}
+</script>
+
+</body>
+</html> 
